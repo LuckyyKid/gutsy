@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gutsy Kombucha+ | Dorlote ton microbiote</title>
+<meta name="description" content="Kombucha+ biologique, non filtré et non pasteurisé, brassé à Montréal. Fermenté de 3 à 4 mois, sans additifs ni arômes. Caisse de 8 canettes à 30,32 $.">
+<link rel="preload" href="polices/anybody-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<!--
+  Maquette de démonstration TDIA pour Gutsy Drinks. Pas le site officiel.
+  Ordre des couches : fonds des sections, grands mots derrière, la canette 3D (toile fixe), puis les textes devant.
+-->
+<canvas id="scene3d" aria-hidden="true"></canvas>
+
+<header class="entete">
+  <a href="#accueil" class="logo"><img src="images/logo-nuit.png" alt="Gutsy"></a>
+  <nav class="menu">
+    <a href="#gamme">Nos produits</a>
+    <a href="#plantes">À propos</a>
+    <a href="#pied">Points de vente</a>
+  </nav>
+  <button id="bouton-panier" class="bouton-panier">Panier <b id="pa-compte">0</b></button>
+</header>
+
+<!-- 1. ACCUEIL : la saveur en vedette, son nom géant derrière la canette -->
+<section id="accueil" class="scene ac" data-scene="accueil">
+  <div class="colle fond">
+    <p class="ac-geant" aria-hidden="true"><span id="ac-nom">Vitalité</span></p>
+  </div>
+  <div class="colle devant">
+    <p class="bandeau">Livraison gratuite dès 3 caisses. Code GUTSY5OFF : 5 % de rabais dès 4 caisses.</p>
+    <div class="ac-texte">
+      <p class="ac-sur">Kombucha+ biologique, brassé à Montréal</p>
+      <h1>Dorlote ton microbiote.</h1>
+      <p class="ac-duo" id="ac-duo">Framboise-menthe et échinacée</p>
+      <p class="ac-phrase" id="ac-phrase">Atteins de nouveaux sommets.</p>
+      <div class="ac-achat">
+        <button id="ac-ajouter" class="bouton plein">Ajouter la caisse de 8 <span>30,32 $</span></button>
+        <span class="ac-avis"><i>★★★★★</i> <span id="ac-avis">78 avis</span></span>
+      </div>
+    </div>
+    <figure class="ac-macro"><img id="ac-photo" src="images/framboise.jpg" alt=""></figure>
+    <div class="ac-saveurs">
+      <button id="ac-avant" class="ac-fleche" aria-label="Saveur précédente"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <div id="ac-pastilles" class="ac-pastilles"></div>
+      <button id="ac-apres" class="ac-fleche" aria-label="Saveur suivante"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <span id="ac-numero" class="ac-numero">1 sur 5</span>
+    </div>
+  </div>
+</section>
+
+<!-- 2. VIVANT : les bulles montent, trois faits sur la fermentation -->
+<section id="vivant" class="scene vi" data-scene="vivant">
+  <div class="colle fond">
+    <p class="vi-geant" aria-hidden="true">Vivant.</p>
+  </div>
+  <div class="colle devant">
+    <div class="vi-faits">
+      <div class="vi-fait"><b>3 à 4</b><span>mois de fermentation, sans raccourci.</span></div>
+      <div class="vi-fait"><b>0</b><span>filtration, pasteurisation, additif ou arôme, même « naturel ».</span></div>
+      <div class="vi-fait"><b>100 %</b><span>biologique, végane et sans OGM.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- 3. LIS LA CANETTE : la canette tourne, les ingrédients s'allument mot par mot -->
+<section id="lis" class="scene lis" data-scene="lis">
+  <div class="colle devant">
+    <div class="lis-texte">
+      <p class="sur">Lis la canette de <span id="lis-nom">Vitalité</span></p>
+      <h2>Tout ce qu'il y a dedans tient en une phrase.</h2>
+      <p class="lis-mots"></p>
+      <p class="lis-note">Des fruits, des plantes, des racines et des herbes. C'est la liste au complet.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 4. PLANTES : les ingrédients tournent autour de la canette -->
+<section id="plantes" class="scene pl" data-scene="plantes">
+  <div class="colle fond">
+    <p class="pl-geant" aria-hidden="true">Énergisé par les plantes</p>
+  </div>
+  <div class="colle devant">
+    <div class="pl-texte">
+      <p class="pl-ligne">Chaque plante a ses propres vertus.</p>
+      <p class="pl-ligne">Mélanie Marois, notre cofondatrice, est naturopathe depuis 2006.</p>
+      <p class="pl-ligne">C'est elle qui choisit et dose les herbes de chaque saveur, depuis le premier jour.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5. FROID : la température descend, la canette se couvre de buée -->
+<section id="froid" class="scene fr" data-scene="froid">
+  <div class="colle fond">
+    <div class="fr-photo" aria-hidden="true"></div>
+  </div>
+  <div class="colle devant">
+    <div class="fr-texte">
+      <p class="sur">Garde-le au froid</p>
+      <p class="fr-thermo"><span class="fr-degres">21</span><small>°C</small></p>
+      <h2>Il est vivant. Il aime le frigo.</h2>
+      <p>Non filtré, non pasteurisé : ses cultures sont vivantes. Garde tes canettes entre 0 et 4 °C, et sors-les juste avant de les boire.</p>
+    </div>
+  </div>
+</section>
+
+<!-- 6. LA GAMME -->
+<section id="gamme" class="ga" data-scene="gamme">
+  <div class="ga-tete">
+    <h2>Tu peux tout avoir. Goût délicieux et bienfaits.</h2>
+    <p>Cinq kombucha+ en canettes de 355 mL, vendus en caisses de 8.</p>
+  </div>
+  <div id="gamme-cartes" class="ga-cartes"></div>
+  <p class="ga-aussi">Aussi offerts sur le site : Pamplemousse et verveine, les sans sucre Crème soda et Gingembre, et le coffret Les favoris.</p>
+</section>
+
+<!-- 7. COMPOSE TA CAISSE -->
+<section id="caisse" class="ca">
+  <div class="ca-texte">
+    <h2>Compose ta caisse de 8.</h2>
+    <p>Choisis tes saveurs, on remplit la caisse. Clique une canette pour la retirer.</p>
+    <div id="ca-choix" class="ca-choix-rangee"></div>
+    <p id="ca-etat" class="ca-etat">Encore 8 canettes à choisir.</p>
+    <div class="ca-boutons">
+      <button id="ca-ajouter" class="bouton plein" disabled>Ajouter ma caisse <span>30,32 $</span></button>
+      <button id="ca-vider" class="bouton discret">Vider</button>
+    </div>
+  </div>
+  <div class="ca-boite" aria-label="Ta caisse">
+    <div class="ca-place"></div><div class="ca-place"></div><div class="ca-place"></div><div class="ca-place"></div>
+    <div class="ca-place"></div><div class="ca-place"></div><div class="ca-place"></div><div class="ca-place"></div>
+  </div>
+</section>
+
+<!-- 8. LE PIED DE PAGE -->
+<footer id="pied" class="pied">
+  <div class="pied-photo"><img src="images/montagne.jpg" alt="Deux canettes Gutsy levées au sommet d'une montagne" loading="lazy"></div>
+  <div class="pied-texte">
+    <img class="pied-logo" src="images/logo-blanc.png" alt="Gutsy">
+    <p class="pied-un">On redonne 1 % de nos ventes de canettes pour un avenir plus sain et plus actif.</p>
+    <p>En fût aussi : 92 % de notre kombucha en fût voyage dans des bouteilles réutilisables.</p>
+    <div class="pied-colonnes">
+      <p><strong>Nous trouver</strong>5555, rue Cartier<br>Montréal (Québec) H2H 1X8</p>
+      <p><strong>Nous écrire</strong>info@gutsydrinks.com<br>sales@gutsydrinks.com</p>
+    </div>
+    <p class="pied-note">Maquette de démonstration réalisée par TDIA à partir des contenus publics de gutsydrinks.com.</p>
+  </div>
+</footer>
+
+<!-- LE PANIER (tiroir à droite) -->
+<aside id="panier" class="panier" aria-label="Panier">
+  <div class="pa-tete"><h2>Ton panier</h2><button id="pa-fermer" class="bouton discret petit">Fermer</button></div>
+  <div class="pa-livraison"><p id="pa-message">Livraison gratuite dès 3 caisses.</p><div class="pa-rail"><i id="pa-barre"></i></div></div>
+  <div id="pa-liste" class="pa-liste"></div>
+  <div class="pa-bas"><span>Total</span><strong id="pa-total">0,00 $</strong></div>
+  <button class="bouton plein large">Passer à la caisse</button>
+</aside>
+
+<script src="lib/three.min.js"></script>
+<script src="lib/RoomEnvironment.js"></script>
+<script src="donnees.js"></script>
+<script src="canette3d.js"></script>
+<script src="defilement.js"></script>
+<script src="boutique.js"></script>
+</body>
+</html>

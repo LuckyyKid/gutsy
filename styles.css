@@ -1,0 +1,225 @@
+/* styles.css : l'apparence de la page Gutsy.
+   Couleurs : le bleu nuit vient du logo et du fond des canettes ; --accent, --pale et --profond changent avec la saveur (boutique.js).
+   Polices : Anybody (grasse, dont on étire ou serre la largeur) pour les grands mots, Figtree pour le texte. */
+
+@font-face { font-family: 'Anybody'; src: url('polices/anybody-latin-standard-normal.woff2') format('woff2'); font-weight: 100 900; font-stretch: 50% 150%; font-display: swap; }
+@font-face { font-family: 'Figtree'; src: url('polices/figtree-latin-400-normal.woff2') format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Figtree'; src: url('polices/figtree-latin-500-normal.woff2') format('woff2'); font-weight: 500; font-display: swap; }
+@font-face { font-family: 'Figtree'; src: url('polices/figtree-latin-600-normal.woff2') format('woff2'); font-weight: 600; font-display: swap; }
+@font-face { font-family: 'Figtree'; src: url('polices/figtree-latin-700-normal.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+
+:root {
+  /* RÉGLAGES : couleurs fixes de la marque */
+  --nuit: #1b2f50;
+  --nuit-fonce: #111e35;
+  --creme: #fbf6ee;
+  --glace: #dcebf5;
+  /* Couleurs de la saveur en vedette (changées par boutique.js) */
+  --accent: #e8477a;
+  --pale: #fde3ec;
+  --profond: #5c1430;
+  /* Tailles de texte : peu de tailles, de grands sauts */
+  --t-petit: 14px;
+  --t-texte: 18px;
+  --t-moyen: 24px;
+  --t-titre: clamp(40px, 5.4vw, 80px);
+  --t-geant: clamp(120px, 22vw, 380px);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--creme); color: var(--nuit); font-family: 'Figtree', system-ui, sans-serif; font-size: var(--t-texte); line-height: 1.45; -webkit-font-smoothing: antialiased; }
+img { display: block; max-width: 100%; }
+button { font: inherit; color: inherit; cursor: pointer; border: 0; background: none; }
+h1, h2, h3 { margin: 0; font-family: 'Anybody', sans-serif; font-weight: 850; font-stretch: 72%; line-height: 0.95; letter-spacing: -0.01em; }
+p { margin: 0; }
+
+/* La toile 3D : fixe, derrière les textes, devant les fonds. Elle ne capte aucun clic. */
+#scene3d { position: fixed; inset: 0; width: 100vw; height: 100vh; z-index: 2; pointer-events: none; }
+
+/* ---------- En-tête ---------- */
+.entete { position: fixed; top: 0; left: 0; right: 0; z-index: 20; display: flex; align-items: center; gap: 32px; padding: 18px 40px; transition: background .3s; }
+.defile .entete { background: rgba(251,246,238,0.88); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.logo img { height: 46px; width: auto; }
+.menu { display: flex; gap: 28px; margin-left: auto; font-weight: 600; font-size: var(--t-petit); }
+.menu a { color: var(--nuit); text-decoration: none; }
+.bouton-panier { display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 18px; border-radius: 99px; background: var(--nuit); color: #fff; font-weight: 600; font-size: var(--t-petit); }
+.bouton-panier b { display: grid; place-items: center; min-width: 24px; height: 24px; border-radius: 99px; background: var(--accent); color: #fff; font-size: 13px; transition: background .4s; }
+.bandeau { position: absolute; z-index: 3; top: 92px; left: 40px; right: 40px; text-align: center; font-size: var(--t-petit); font-weight: 600; }
+
+/* ---------- Boutons ---------- */
+.bouton { display: inline-flex; align-items: center; gap: 14px; height: 56px; padding: 0 26px; border-radius: 99px; font-weight: 700; font-size: 16px; white-space: nowrap; }
+.bouton.plein { background: var(--nuit); color: #fff; }
+.bouton.plein span { padding-left: 14px; border-left: 1px solid rgba(255,255,255,0.3); font-weight: 500; }
+.bouton.plein:disabled { opacity: 0.35; cursor: default; }
+.bouton.discret { box-shadow: inset 0 0 0 2px currentColor; }
+.bouton.petit { height: 40px; padding: 0 16px; font-size: var(--t-petit); }
+.bouton.large { width: 100%; justify-content: center; }
+
+/* ---------- Scènes : une section haute, un panneau qui colle à l'écran ---------- */
+.scene { position: relative; }
+.colle { position: sticky; top: 0; height: 100vh; overflow: hidden; }
+/* Un panneau collant forme sa propre couche. On en met donc deux l'un sur l'autre :
+   le fond (grands mots, photo) sous la canette, et le devant (textes, boutons) par-dessus. */
+.colle.fond { z-index: 1; margin-bottom: -100vh; }
+.colle.devant { z-index: 3; }
+.sur { font-weight: 700; font-size: var(--t-petit); color: var(--accent); margin-bottom: 16px; transition: color .6s; }
+
+/* 1. Accueil */
+.ac { height: 150vh; background: var(--pale); transition: background .6s; }
+.ac-geant { position: absolute; z-index: 1; left: 37vw; top: 50%; transform: translateY(-40%); font-family: 'Anybody', sans-serif; font-weight: 900; font-stretch: 58%; font-size: var(--t-geant); line-height: 0.8; color: var(--accent); white-space: nowrap; transition: color .6s; }
+.ac-texte { position: absolute; z-index: 3; left: 40px; top: 50%; transform: translateY(-50%); width: min(470px, 40vw); }
+.ac-sur { font-weight: 700; font-size: var(--t-petit); margin-bottom: 18px; }
+.ac h1 { font-size: var(--t-titre); color: var(--nuit); }
+.ac-duo { margin-top: 22px; font-size: var(--t-moyen); font-weight: 700; }
+.ac-phrase { margin-top: 6px; color: var(--profond); transition: color .6s; }
+.ac-achat { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; margin-top: 30px; }
+.ac-avis { font-size: var(--t-petit); font-weight: 600; }
+.ac-avis i { font-style: normal; color: var(--nuit); letter-spacing: 1px; }
+.ac-macro { position: absolute; z-index: 3; right: 40px; top: 21vh; width: 150px; height: 150px; margin: 0; border-radius: 50%; overflow: hidden; box-shadow: 0 0 0 6px var(--creme); }
+.ac-macro img { width: 100%; height: 100%; object-fit: cover; }
+.ac-saveurs { position: absolute; z-index: 3; left: 40px; right: 40px; bottom: 34px; display: flex; align-items: center; gap: 12px; }
+.ac-pastilles { display: flex; gap: 8px; flex-wrap: wrap; }
+.ac-pastille { display: flex; align-items: center; gap: 9px; height: 42px; padding: 0 16px 0 12px; border-radius: 99px; background: rgba(255,255,255,0.55); font-weight: 600; font-size: var(--t-petit); }
+.ac-pastille i { width: 14px; height: 14px; border-radius: 50%; background: var(--c); }
+.ac-pastille[aria-pressed="true"] { background: var(--nuit); color: #fff; }
+.ac-fleche { display: grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: var(--nuit); }
+.ac-fleche svg { width: 20px; height: 20px; fill: none; stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.ac-numero { margin-left: auto; font-weight: 600; font-size: var(--t-petit); }
+
+/* 2. Vivant : fond nuit, photo de bulles très discrète */
+.vi { height: 260vh; background: var(--nuit); color: #fff; }
+/* La photo de bulles reste visible, mais sous un voile bleu nuit pour que les chiffres se lisent. */
+.vi .colle.fond { background: linear-gradient(rgba(27,47,80,0.84), rgba(17,30,53,0.92)), url('images/bulles.jpg') center / cover; }
+.vi-geant { position: absolute; z-index: 1; inset: 0; display: grid; place-items: center; font-family: 'Anybody', sans-serif; font-weight: 900; font-stretch: 140%; font-size: clamp(110px, 19vw, 330px); color: var(--accent); transform: scale(var(--grand, 1)); transition: color .6s; }
+.vi-faits { position: absolute; z-index: 3; left: 40px; right: 40px; bottom: 7vh; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; }
+.vi-fait { opacity: 0; transform: translateY(30px); transition: opacity .6s, transform .6s; }
+.vi-fait.allume { opacity: 1; transform: none; }
+.vi-fait b { display: block; font-family: 'Anybody', sans-serif; font-weight: 850; font-stretch: 72%; font-size: 72px; line-height: 1; }
+.vi-fait span { display: block; max-width: 280px; margin-top: 8px; color: rgba(255,255,255,0.8); }
+
+/* 3. Lis la canette */
+.lis { height: 320vh; background: var(--creme); }
+.lis-texte { position: absolute; z-index: 3; right: 6vw; top: 50%; transform: translateY(-50%); width: min(560px, 44vw); }
+.lis h2 { font-size: clamp(36px, 3.8vw, 60px); }
+.lis-mots { margin-top: 30px; font-size: var(--t-moyen); line-height: 1.4; font-weight: 600; }
+.lis-mots span { color: rgba(27,47,80,0.22); transition: color .25s; }
+.lis-mots span.lu { color: var(--nuit); }
+.lis-mots span.courant { color: var(--accent); }
+.lis-note { margin-top: 26px; font-size: var(--t-petit); font-weight: 600; }
+
+/* 4. Plantes */
+.pl { height: 280vh; background: var(--accent); color: #fff; transition: background .6s; }
+.pl-geant { position: absolute; z-index: 1; left: 40px; right: 40px; top: 15vh; font-family: 'Anybody', sans-serif; font-weight: 900; font-stretch: 60%; font-size: clamp(70px, 10vw, 170px); line-height: 0.86; color: var(--profond); transition: color .6s; }
+.pl-texte { position: absolute; z-index: 3; right: 40px; bottom: 9vh; width: min(440px, 40vw); display: grid; gap: 14px; }
+.pl-ligne { font-size: var(--t-moyen); font-weight: 600; line-height: 1.25; opacity: 0.25; transition: opacity .5s; }
+.pl-ligne.allume { opacity: 1; }
+
+/* 5. Froid : la photo de neige apparaît à mesure que la température baisse */
+.fr { height: 260vh; background: var(--glace); }
+.fr-photo { position: absolute; z-index: 0; inset: 0; background: url('images/neige.jpg') center / cover; opacity: calc(var(--froid, 0) * 0.55); filter: saturate(0.7); }
+.fr-texte { position: absolute; z-index: 3; left: 40px; top: 50%; transform: translateY(-50%); width: min(470px, 42vw); }
+.fr-thermo { font-family: 'Anybody', sans-serif; font-weight: 900; font-stretch: 60%; font-size: clamp(130px, 15vw, 240px); line-height: 0.85; font-variant-numeric: tabular-nums; }
+.fr-thermo small { font-size: 0.32em; vertical-align: top; margin-left: 8px; }
+.fr h2 { margin-top: 18px; font-size: clamp(34px, 3.4vw, 52px); }
+.fr-texte > p:last-child { margin-top: 16px; }
+
+/* 6. Gamme */
+.ga { position: relative; z-index: 3; padding: 140px 40px 110px; background: var(--creme); }
+.ga-tete { display: flex; align-items: flex-end; justify-content: space-between; gap: 40px; margin-bottom: 50px; }
+.ga-tete h2 { font-size: var(--t-titre); max-width: 760px; }
+.ga-tete p { max-width: 300px; }
+.ga-cartes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+.ga-carte { display: flex; flex-direction: column; padding: 26px 22px 22px; border-radius: 26px; background: var(--cp); }
+.ga-canette { height: 300px; width: auto; margin: 0 auto 22px; transition: transform .4s; }
+.ga-carte:hover .ga-canette { transform: translateY(-8px) rotate(-4deg); }
+.ga-carte h3 { font-size: 40px; color: var(--c); }
+.ga-carte p { margin-top: 6px; font-size: var(--t-petit); font-weight: 600; min-height: 40px; }
+.ga-bas { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 18px; font-weight: 700; }
+.ga-bas small { display: block; font-size: 13px; font-weight: 500; }
+.ga-plus { height: 42px; padding: 0 16px; border-radius: 99px; background: var(--nuit); color: #fff; font-weight: 700; font-size: var(--t-petit); }
+.ga-aussi { margin-top: 26px; font-size: var(--t-petit); font-weight: 600; }
+
+/* 7. Compose ta caisse */
+.ca { position: relative; z-index: 3; display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; padding: 110px 40px; background: var(--nuit); color: #fff; }
+.ca h2 { font-size: var(--t-titre); }
+.ca-texte > p { margin-top: 18px; color: rgba(255,255,255,0.8); max-width: 440px; }
+.ca-choix-rangee { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 30px; }
+.ca-choix { display: flex; align-items: center; gap: 9px; height: 46px; padding: 0 16px 0 12px; border-radius: 99px; background: rgba(255,255,255,0.1); font-weight: 600; font-size: var(--t-petit); }
+.ca-choix i { width: 14px; height: 14px; border-radius: 50%; background: var(--c); }
+.ca-choix b { min-width: 0; color: var(--c); }
+.ca-etat { margin-top: 24px; font-weight: 700; }
+.ca-boutons { display: flex; gap: 12px; margin-top: 18px; }
+.ca .bouton.plein { background: #fff; color: var(--nuit); }
+.ca .bouton.plein span { border-left-color: rgba(27,47,80,0.25); }
+.ca-boite { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; padding: 18px; border-radius: 26px; background: #c99a63; box-shadow: inset 0 0 0 6px #b5844f; }
+.ca-place { height: 190px; border-radius: 16px; background: rgba(60,35,10,0.35); display: grid; place-items: end center; padding-bottom: 8px; cursor: pointer; }
+.ca-place img { height: 172px; width: auto; animation: tombe .35s ease-out; }
+@keyframes tombe { from { transform: translateY(-40px); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* 8. Pied de page */
+.pied { position: relative; z-index: 3; display: grid; grid-template-columns: 1fr 1fr; background: var(--nuit-fonce); color: #fff; }
+.pied-photo img { width: 100%; height: 100%; object-fit: cover; }
+.pied-texte { padding: 80px 60px; display: grid; gap: 18px; align-content: center; }
+.pied-logo { width: 150px; height: auto; margin-bottom: 10px; }
+.pied-un { font-family: 'Anybody', sans-serif; font-weight: 850; font-stretch: 72%; font-size: 44px; line-height: 1; }
+.pied-colonnes { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 14px; }
+.pied-colonnes strong { display: block; margin-bottom: 6px; }
+.pied-texte > p, .pied-colonnes p { color: rgba(255,255,255,0.8); }
+.pied-texte > .pied-un { color: #fff; }
+.pied-note { margin-top: 20px; font-size: var(--t-petit); }
+
+/* Panier : un tiroir qui glisse depuis la droite */
+.panier { position: fixed; z-index: 30; top: 12px; right: 12px; bottom: 12px; width: min(420px, calc(100vw - 24px)); display: flex; flex-direction: column; gap: 18px; padding: 26px; border-radius: 26px; background: var(--creme); box-shadow: 0 30px 80px -20px rgba(17,30,53,0.5); transform: translateX(110%); transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+.panier.ouvert { transform: none; }
+.pa-tete { display: flex; align-items: center; justify-content: space-between; }
+.pa-tete h2 { font-size: 40px; }
+.pa-livraison p { font-size: var(--t-petit); font-weight: 600; }
+.pa-rail { height: 8px; margin-top: 10px; border-radius: 99px; background: rgba(27,47,80,0.12); overflow: hidden; }
+.pa-rail i { display: block; height: 100%; width: 0; background: var(--accent); transition: width .4s; }
+.pa-liste { flex: 1; overflow: auto; display: grid; align-content: start; gap: 12px; }
+.pa-vide { color: rgba(27,47,80,0.7); }
+.pa-ligne { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; padding: 14px 0; border-top: 1px solid rgba(27,47,80,0.12); }
+.pa-ligne small { display: block; font-size: var(--t-petit); color: rgba(27,47,80,0.7); }
+.pa-ligne button { grid-column: 1; justify-self: start; font-size: var(--t-petit); font-weight: 600; text-decoration: underline; }
+.pa-bas { display: flex; justify-content: space-between; font-size: var(--t-moyen); }
+
+/* ---------- Téléphone ---------- */
+@media (max-width: 760px) {
+  .entete { padding: 14px 18px; }
+  .menu { display: none; }
+  .bouton-panier { margin-left: auto; }
+  .logo img { height: 38px; }
+  .bandeau { top: 72px; left: 18px; right: 18px; font-size: 13px; }
+  .ac { height: 140vh; }
+  .ac-texte { left: 18px; right: 18px; top: 13vh; transform: none; width: auto; }
+  .ac h1 { font-size: 44px; }
+  .ac-duo { margin-top: 12px; font-size: 20px; }
+  .ac-macro { display: none; }
+  .ac-geant { left: 0; right: 0; text-align: center; top: 68%; font-size: 34vw; }
+  .ac-saveurs { left: 18px; right: 18px; bottom: 20px; flex-wrap: wrap; }
+  .ac-pastilles { flex-wrap: nowrap; overflow-x: auto; order: 3; width: 100%; }
+  .ac-numero { display: none; }
+  .vi-faits { grid-template-columns: 1fr; gap: 18px; left: 18px; right: 18px; bottom: 5vh; }
+  .vi-fait b { font-size: 48px; }
+  .lis-texte, .fr-texte { left: 18px; right: 18px; top: 9vh; transform: none; width: auto; }
+  .lis h2, .fr h2 { font-size: 32px; }
+  .lis-mots { font-size: 17px; }
+  .fr-thermo { font-size: 110px; }
+  .pl-geant { left: 18px; right: 18px; top: 11vh; font-size: 60px; }
+  .pl-texte { left: 18px; right: 18px; width: auto; bottom: 5vh; }
+  .pl-ligne { font-size: 19px; }
+  .ga { padding: 90px 18px 70px; }
+  .ga-tete { display: block; }
+  .ga-tete h2 { font-size: 40px; }
+  .ga-tete p { margin-top: 14px; }
+  .ga-cartes { grid-template-columns: repeat(5, 72vw); overflow-x: auto; scroll-snap-type: x mandatory; }
+  .ga-carte { scroll-snap-align: start; }
+  .ca { grid-template-columns: 1fr; gap: 30px; padding: 70px 18px; }
+  .ca h2 { font-size: 40px; }
+  .ca-place { height: 120px; }
+  .ca-place img { height: 108px; }
+  .pied { grid-template-columns: 1fr; }
+  .pied-texte { padding: 50px 18px; }
+  .pied-un { font-size: 32px; }
+}
